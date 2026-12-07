@@ -57,6 +57,13 @@
       "when": 1792436839404,
       "tag": "0007_harden_rls_access_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796654652479,
+      "tag": "0008_restrict_nine_selected_security_findings",
+      "breakpoints": true
     }
   ]
 }

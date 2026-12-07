@@ -1,0 +1,13 @@
+ALTER POLICY "Autenticados visualizam pedido_curtidas" ON public.pedido_curtidas TO authenticated USING (public.has_any_role(auth.uid()) AND EXISTS (SELECT 1 FROM public.pedido_comentarios pc JOIN public.pedidos p ON p.id = pc.pedido_id WHERE pc.id = pedido_curtidas.comentario_id));
+ALTER POLICY "Authenticated can read proposta envios" ON public.crm_proposta_envios TO authenticated USING (public.has_any_role(auth.uid()));
+ALTER POLICY "auth_select_helpdesk_tipos" ON public.helpdesk_tipos_atendimento TO authenticated USING (public.has_any_role(auth.uid()));
+ALTER POLICY "auth_insert_helpdesk_tipos" ON public.helpdesk_tipos_atendimento TO authenticated WITH CHECK (public.has_any_role(auth.uid()));
+ALTER POLICY "auth_update_helpdesk_tipos" ON public.helpdesk_tipos_atendimento TO authenticated USING (public.has_any_role(auth.uid())) WITH CHECK (public.has_any_role(auth.uid()));
+ALTER POLICY "Authenticated can view faturamento_logs" ON public.faturamento_logs TO authenticated USING (public.is_admin_or_financeiro(auth.uid()));
+ALTER POLICY "auth_select_ticket_anexos" ON public.ticket_anexos TO authenticated USING (public.has_any_role(auth.uid()) AND public.can_access_ticket(ticket_id));
+ALTER POLICY "auth_insert_ticket_seguidores" ON public.ticket_seguidores TO authenticated WITH CHECK (public.has_any_role(auth.uid()) AND public.can_access_ticket(ticket_id));
+ALTER POLICY "auth_select_ticket_seguidores" ON public.ticket_seguidores TO authenticated USING (public.has_any_role(auth.uid()) AND public.can_access_ticket(ticket_id));
+ALTER POLICY "Service role can insert notification logs" ON public.notificacoes_cobranca_log TO authenticated WITH CHECK (public.is_admin_or_financeiro(auth.uid()));
+ALTER POLICY "Authenticated can read ticket_curtidas" ON public.ticket_curtidas TO authenticated USING (public.has_any_role(auth.uid()) AND EXISTS (SELECT 1 FROM public.ticket_comentarios tc WHERE tc.id = ticket_curtidas.comentario_id AND public.can_access_ticket(tc.ticket_id)));
+ALTER POLICY "auth_insert_ticket_vinculos" ON public.ticket_vinculos TO authenticated WITH CHECK (public.has_any_role(auth.uid()) AND public.can_access_ticket(ticket_id) AND public.can_access_ticket(ticket_vinculado_id));
+ALTER POLICY "auth_select_ticket_vinculos" ON public.ticket_vinculos TO authenticated USING (public.has_any_role(auth.uid()) AND public.can_access_ticket(ticket_id) AND public.can_access_ticket(ticket_vinculado_id));
