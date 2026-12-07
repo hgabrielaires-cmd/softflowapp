@@ -67,6 +67,7 @@ export function useContratosQueries() {
             numero_exibicao, status_pedido, contrato_liberado, financeiro_status,
             valor_implantacao_final, valor_mensalidade_final,
             valor_implantacao_original, valor_mensalidade_original,
+            acrescimo_mensalidade_tipo, acrescimo_mensalidade_valor,
             valor_total, desconto_implantacao_tipo, desconto_implantacao_valor,
             desconto_mensalidade_tipo, desconto_mensalidade_valor,
             modulos_adicionais, observacoes, motivo_desconto,

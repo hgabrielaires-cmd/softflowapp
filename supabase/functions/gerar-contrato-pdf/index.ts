@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { valorBasePlanoPedido } from "../_shared/valor-plano-pedido.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -117,6 +118,7 @@ Deno.serve(async (req) => {
           id, filial_id,
           valor_implantacao_final, valor_mensalidade_final, valor_total,
           valor_implantacao_original, valor_mensalidade_original,
+          acrescimo_mensalidade_tipo, acrescimo_mensalidade_valor,
           desconto_implantacao_tipo, desconto_implantacao_valor,
           desconto_mensalidade_tipo, desconto_mensalidade_valor,
           observacoes, motivo_desconto, pagamento_mensalidade_observacao, pagamento_mensalidade_forma,
@@ -138,6 +140,7 @@ Deno.serve(async (req) => {
     const cliente = (contrato as any).clientes;
     const plano = (contrato as any).planos;
     const pedido = (contrato as any).pedidos;
+    const valorBasePlano = valorBasePlanoPedido(pedido, plano?.valor_mensalidade_padrao ?? 0);
 
     // 2. Buscar contatos do cliente (decisor)
     const { data: contatos } = await supabase
@@ -468,7 +471,7 @@ Deno.serve(async (req) => {
         return `${dd}/${mm}/${yyyy} às ${hh}:${min}`;
       })(),
       "plano.nome": plano?.nome || "",
-      "plano.valor_mensalidade": fmtBRL(plano?.valor_mensalidade_padrao ?? 0),
+      "plano.valor_mensalidade": fmtBRL(valorBasePlano),
       "modulos.titulo_inclusos": "MÓDULOS",
       "modulos.inclusos_lista": modulosInclusosLista,
       "modulos.adicionais_lista": modulosAdicionaisLista,

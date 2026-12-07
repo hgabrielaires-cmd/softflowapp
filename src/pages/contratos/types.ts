@@ -50,6 +50,8 @@ export interface Contrato {
     valor_mensalidade_final: number;
     valor_implantacao_original: number;
     valor_mensalidade_original: number;
+    acrescimo_mensalidade_tipo?: string | null;
+    acrescimo_mensalidade_valor?: number | null;
     valor_total: number;
     desconto_implantacao_tipo: string;
     desconto_implantacao_valor: number;

@@ -4,6 +4,7 @@ import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, XCircle, Send, MinusCircle, FilePen, FileOutput } from "lucide-react";
 import type { Contrato, ModuloAdicionadoItem } from "./types";
+import { valorBasePlanoPedido } from "../../../supabase/functions/_shared/valor-plano-pedido";
 
 export function fmtBRL(v: number): string {
   return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -44,7 +45,7 @@ export function gerarTermoAceite(
   const modulosTexto = descricaoPlano
     ? descricaoPlano.split(",").map((m: string) => `• ${m.trim()}`).join("\n")
     : "";
-  const valorMensBaseCheio = plano?.valor_mensalidade_padrao ?? 0;
+  const valorMensBaseCheio = valorBasePlanoPedido(pedido, plano?.valor_mensalidade_padrao ?? 0);
   let valorMensBase = fmtBRL(valorMensBaseCheio);
   const adicionais = (pedido?.modulos_adicionais || []) as ModuloAdicionadoItem[];
   const totalAdicionais = adicionais.reduce((s, m) => s + m.valor_mensalidade_modulo * m.quantidade, 0);
@@ -173,7 +174,7 @@ export function gerarTermoAceite(
     }
 
     // Variáveis de valor do plano com desconto para upgrade
-    let planoValorFinal = fmtBRL(plano?.valor_mensalidade_padrao ?? 0);
+    let planoValorFinal = fmtBRL(valorMensBaseCheio);
     let planoDescontoTexto = "";
     let novoTotalDescontoTexto = "";
     let mensalidadeUpgradeComDesconto = "";

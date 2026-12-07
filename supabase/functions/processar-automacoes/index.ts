@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { authorizeSistema, authErrorResponse } from "../_shared/auth-sistema.ts";
+import { valorBasePlanoPedido } from "../_shared/valor-plano-pedido.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -356,7 +357,7 @@ serve(async (req) => {
         // Load pedido details (full data for variable substitution)
         const { data: pedido } = await supabase
           .from("pedidos")
-          .select("id, numero_exibicao, cliente_id, vendedor_id, plano_id, filial_id, valor_implantacao, valor_mensalidade, valor_implantacao_original, valor_mensalidade_original, valor_implantacao_final, valor_mensalidade_final, desconto_implantacao_tipo, desconto_implantacao_valor, desconto_mensalidade_tipo, desconto_mensalidade_valor, modulos_adicionais, observacoes, motivo_desconto, pagamento_mensalidade_observacao, pagamento_implantacao_observacao, pagamento_mensalidade_forma, pagamento_implantacao_forma, pagamento_implantacao_parcelas, contrato_id, tipo_pedido, servicos_pedido, created_at")
+          .select("id, numero_exibicao, cliente_id, vendedor_id, plano_id, filial_id, valor_implantacao, valor_mensalidade, valor_implantacao_original, valor_mensalidade_original, valor_implantacao_final, valor_mensalidade_final, acrescimo_mensalidade_tipo, acrescimo_mensalidade_valor, desconto_implantacao_tipo, desconto_implantacao_valor, desconto_mensalidade_tipo, desconto_mensalidade_valor, modulos_adicionais, observacoes, motivo_desconto, pagamento_mensalidade_observacao, pagamento_implantacao_observacao, pagamento_mensalidade_forma, pagamento_implantacao_forma, pagamento_implantacao_parcelas, contrato_id, tipo_pedido, servicos_pedido, created_at")
           .eq("id", body.pedido_id)
           .maybeSingle();
 
@@ -444,7 +445,7 @@ serve(async (req) => {
 
             if (planoInfo?.valor_mensalidade_padrao) {
               lines.push("");
-              lines.push(`Valor base do plano: ${fmtCurrency(planoInfo.valor_mensalidade_padrao)}`);
+              lines.push(`Valor base do plano: ${fmtCurrency(valorBasePlanoPedido(pedido, planoInfo.valor_mensalidade_padrao))}`);
             }
           }
 
